@@ -6,9 +6,9 @@ import {defineConfig, loadEnv} from 'vite';
 export default defineConfig(({command, mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
-    // Usa /PAINEL-LOGISTICA/ apenas no build do GitHub Actions (produção).
+    // Usa /FARMA-BETA-AI/ apenas no build do GitHub Actions (produção).
     // No modo dev (Google AI Studio), usa a raiz '/' para não quebrar o preview.
-    base: command === 'build' ? '/PAINEL-LOGISTICA/' : '/', 
+    base: command === 'build' ? '/FARMA-BETA-AI/' : '/', 
     plugins: [react(), tailwindcss()],
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY || ''),
